@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Neon Catch - Mobile Arcade Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="splash-screen" class="screen">
+        <div class="loader-container">
+            <h1 class="brand-title">CYBER STUDIO</h1>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p class="loading-text">Chargement des données...</p>
+        </div>
+    </div>
+
+    <div id="ui-screen" class="screen hidden">
+        <div class="menu-card">
+            <h1 id="ui-title">NEON CATCH</h1>
+            
+            <div id="stats-container" class="hidden">
+                <p id="ui-score-final">Score: 0</p>
+                <p id="ui-best-score">Meilleur: <span>1250</span></p>
+            </div>
+
+            <div class="btn-group">
+                <button id="start-btn" class="btn btn-primary">JOUER</button>
+                <button id="how-to-play-btn" class="btn btn-secondary">COMMENT JOUER ?</button>
+            </div>
+            
+            <button id="settings-toggle-btn" class="icon-btn">⚙️</button>
+        </div>
+    </div>
+
+    <div id="tutorial-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Comment jouer ?</h2>
+            <hr>
+            <div class="tuto-step">
+                <span class="tuto-icon">📱</span>
+                <p>Fais glisser ton doigt sur l'écran pour déplacer le panier de gauche à droite.</p>
+            </div>
+            <div class="tuto-step">
+                <span class="tuto-icon">🟢</span>
+                <p>Attrape les orbes d'énergie pour marquer 10 points et augmenter ton combo.</p>
+            </div>
+            <div class="tuto-step">
+                <span class="tuto-icon">💥</span>
+                <p>Si tu laisses tomber un orbe, tu perds une vie. Tu as 3 vies au total !</p>
+            </div>
+            <button id="close-tuto-btn" class="btn btn-secondary">J'ai compris</button>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Options</h2>
+            <hr>
+            <div class="setting-row">
+                <label for="setting-audio">Effets Sonores</label>
+                <input type="checkbox" id="setting-audio" checked>
+            </div>
+            <div class="setting-row">
+                <label for="setting-vibrate">Vibrations (Haptic)</label>
+                <input type="checkbox" id="setting-vibrate" checked>
+            </div>
+            <div class="setting-row">
+                <label for="setting-difficulty">Difficulté</label>
+                <select id="setting-difficulty">
+                    <option value="easy">Facile</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="hard">Hardcore</option>
+                </select>
+            </div>
+            <button id="close-settings-btn" class="btn btn-secondary">Sauvegarder</button>
+        </div>
+    </div>
+
+    <div id="game-container">
+        
+        <div id="hud">
+            <div class="hud-group">
+                <div class="hud-item score-box">
+                    <span class="hud-label">SCORE</span>
+                    <span id="score-val">0000</span>
+                </div>
+                <div class="hud-item combo-box">
+                    <span class="hud-label">COMBO</span>
+                    <span id="combo-val">x1</span>
+                </div>
+            </div>
+            
+            <div class="hud-item lives-box">
+                <span class="hud-label">VIES</span>
+                <div id="lives-icons-container">
+                    <span class="heart-icon">❤️</span>
+                    <span class="heart-icon">❤️</span>
+                    <span class="heart-icon">❤️</span>
+                </div>
+                <span id="lives-val" class="hidden">3</span>
+            </div>
+        </div>
+
+        <div id="player">
+            <div class="player-thruster"></div> </div>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
